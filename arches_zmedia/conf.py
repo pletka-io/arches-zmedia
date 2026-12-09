@@ -13,7 +13,7 @@ def settings(org, etc="/etc/arches"):
         "ZMEDIA": {
             "ORG": org,
             "BASE_URL": "https://media.delving.org",
-            "SIZE": 1000,  # zmedia's max_size; deepzoom serves more
+            "SIZE": 1000,  # zmedia's max_size; /original redirects other types to it
             "THUMB_SIZE": 300,
             "SIZES": [100, 300, 500, 1000],
             "INVENTORY_TOKEN_FILE": f"{etc}/{org}/zmedia-inventory.token",

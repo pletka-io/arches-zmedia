@@ -31,12 +31,15 @@ class ZmediaStorage(FileSystemStorage):
         return key
 
     def url(self, name):
+        """zmedia's /original route: the file itself for the media types zmedia
+        allows for this org (--original-types), else a redirect to the 1000px
+        thumbnail. zmedia decides; Arches only links."""
         key = self._key(name)
         if key is None:
             return super().url(name)
         cfg = settings.ZMEDIA
         spec, rel = key
-        return f"{cfg['BASE_URL']}/thumbnail/{cfg['ORG']}/{spec}/{quote(rel, safe='')}/{cfg.get('SIZE', 1000)}"
+        return f"{cfg['BASE_URL']}/original/{cfg['ORG']}/{spec}/{quote(rel, safe='')}"
 
     def derivative_url(self, name, kind, size=None):
         """A zmedia derivative of a zmedia-held file (spec §4). Legacy local files have none."""
