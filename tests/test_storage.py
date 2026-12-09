@@ -7,6 +7,7 @@ from arches_zmedia.storage import ZmediaStorage
 from fakes import FakeSFTP, connect_to
 
 THUMB = "https://media.example/thumbnail/cg"
+ORIG = "https://media.example/original/cg"
 
 
 def make(tmp_path, specs=None, fake=None):
@@ -18,22 +19,22 @@ def make(tmp_path, specs=None, fake=None):
 
 def test_url_zmedia_name(tmp_path):
     st, _ = make(tmp_path)
-    assert st.url("zmedia/image/x.jpg") == f"{THUMB}/image/x.jpg/1000"
+    assert st.url("zmedia/image/x.jpg") == f"{ORIG}/image/x.jpg"
 
 
 def test_url_quotes_name(tmp_path):
     st, _ = make(tmp_path)
-    assert st.url("zmedia/image/a b#1?é.jpg") == f"{THUMB}/image/a%20b%231%3F%C3%A9.jpg/1000"
+    assert st.url("zmedia/image/a b#1?é.jpg") == f"{ORIG}/image/a%20b%231%3F%C3%A9.jpg"
 
 
 def test_url_legacy_resolved(tmp_path):
     st, _ = make(tmp_path, {"uploadedfiles/x.jpg": "finds_collection"})
-    assert st.url("uploadedfiles/x.jpg") == f"{THUMB}/finds_collection/x.jpg/1000"
+    assert st.url("uploadedfiles/x.jpg") == f"{ORIG}/finds_collection/x.jpg"
 
 
 def test_url_legacy_unlinked(tmp_path):
     st, _ = make(tmp_path, {"uploadedfiles/o.jpg": "unlinked"})
-    assert st.url("uploadedfiles/o.jpg") == f"{THUMB}/unlinked/o.jpg/1000"
+    assert st.url("uploadedfiles/o.jpg") == f"{ORIG}/unlinked/o.jpg"
 
 
 def test_url_local_name(tmp_path):
